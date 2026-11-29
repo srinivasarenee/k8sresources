@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: nginxservice
 spec:
-  selectors:
+  selector:
     project: roboshop
     componenet: frontend
     environment: dev
