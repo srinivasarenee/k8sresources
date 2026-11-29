@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: servcienp
+
+spec:
+  type: NodePort
+  selector:
+    project: roboshop
+    componenet: frontend
+    environment: dev
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+    nodePort: 32141
