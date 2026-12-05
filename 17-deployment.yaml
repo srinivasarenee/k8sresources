@@ -1,12 +1,14 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginxrs
+  name: nginxdeployment
   labels:
     project: roboshop
     purpose: rs-demo
     tier: frontend
     component: frontend
+  annotations:
+    kubernetes.io/change-cause: "moving to 1.29.7"
 spec:
   # modify replicas according to your case
   replicas: 3
@@ -26,4 +28,4 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: nginx:stable-alpine3.23-perl
+        image: nginx:1.29.7
